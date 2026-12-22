@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1500">
+<meta name="color-scheme" content="light">
+<title>Andoni · Concepto Holst esmerilado</title>
+<!-- Boceto visual aislado: no forma parte de la app. Datos ficticios («Alex»). -->
+<style>
+@font-face{font-family:"AndoniFlex";src:url("../andoni-performance-cristal/fonts/GoogleSansFlex-Variable.woff2") format("woff2");font-weight:100 1000;font-stretch:25% 151%;font-display:block}
+:root{--noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#E8E6DF}
+body{font-family:"AndoniFlex",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;color:#1A2D29}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.sm{width:16px;height:16px}
+svg.i.lg{width:24px;height:24px}
+
+/* ---------- Tokens por modo ---------- */
+.claro{
+  --base:#F3EEE6;
+  --amb:linear-gradient(180deg,#2B5550 0%,#335F59 20%,#44716B 42%,#6E968B 50%,#A9C2B5 57%,#D5DACB 65%,#E9E0D3 78%,#F6F1E9 100%);
+  --blobs:radial-gradient(240px 200px at 88% 6%,rgba(232,221,207,.30),transparent 70%),radial-gradient(260px 220px at 0% 36%,rgba(158,194,179,.32),transparent 70%),radial-gradient(260px 240px at 100% 60%,rgba(231,185,154,.50),transparent 70%),radial-gradient(300px 260px at 8% 86%,rgba(158,194,179,.55),transparent 70%);
+  --grain:.55;--ggrain:.32;
+  --ink:#132A26;--ink2:#36524C;--ink3:#566E68;--line:rgba(47,90,85,.13);
+  --glass-bg:linear-gradient(160deg,rgba(250,246,240,.84),rgba(250,246,240,.64));
+  --glass-brd:rgba(255,255,255,.72);--glass-hi:rgba(255,255,255,.88);--glass-sh:0 18px 40px -22px rgba(24,52,47,.5);
+  --tip-bg:linear-gradient(135deg,rgba(186,214,203,.88),rgba(242,233,220,.82));
+  --tip-ic-bg:#2F5A55;--tip-ic:#FAF6F0;
+  --act-bg:rgba(255,255,255,.52);--act-brd:rgba(255,255,255,.85);
+  --acc:#2F5A55;--hero:#FAF6F0;--hello-em:#BFE0D2;--leaf-bg:#2E5853;
+  --trk:rgba(47,90,85,.13);--trk2:rgba(47,90,85,.30);
+  --prot:#2B6372;--carb:#86621F;--fat:#924C39;
+  --protb:#3D8496;--carbb:#C2914A;--fatb:#C06C55;--ringc:#3E7A70;
+  --ok:#2B6B5C;
+  --seg-on:#FAF6F0;--seg-on-ink:#2F5A55;
+  --tab-bg:rgba(250,246,240,.66);--tab-on:rgba(47,90,85,.12);--tab-ink:#3E5A54;--tab-on-ink:#2F5A55;
+  --fab-bg:linear-gradient(155deg,#5A877F,#2F5A55 70%);--fab-ink:#FAF6F0;--fab-sh:rgba(20,44,40,.5);
+  --hi:#152A26;--edge1:rgba(243,238,230,.8);--edge2:rgba(243,238,230,.99);--chk-bg:rgba(47,90,85,.12);--chk:#2F5A55;--dot-ring:rgba(250,246,240,.95);
+  --m1:#D29A50;--m1t:#875718;--m2:#8DAE6E;--m2t:#4D6C2A;--m3:#C97A5C;--m3t:#95452B;
+  --m4:#C47390;--m4t:#8C3B56;--m5:#4D7A73;--m5t:#2F5A55;--m6:#7D8AB3;--m6t:#4A5781;
+}
+.noche{
+  --base:#0B1514;
+  --amb:radial-gradient(130% 52% at 50% -10%,rgba(77,122,115,.95) 0%,rgba(47,90,85,.78) 30%,rgba(47,90,85,0) 72%),linear-gradient(180deg,#122220 0%,#0C1816 55%,#0A1312 100%);
+  --blobs:radial-gradient(240px 200px at 94% 30%,rgba(111,155,144,.22),transparent 70%),radial-gradient(260px 220px at 0% 55%,rgba(232,221,207,.07),transparent 70%),radial-gradient(280px 240px at 100% 78%,rgba(231,185,154,.10),transparent 70%),radial-gradient(300px 260px at 15% 96%,rgba(77,122,115,.28),transparent 70%);
+  --grain:.35;--ggrain:.22;
+  --ink:#F4EFE7;--ink2:#C3D4CC;--ink3:#93ABA3;--line:rgba(255,255,255,.08);
+  --glass-bg:linear-gradient(160deg,rgba(42,70,65,.62),rgba(20,38,35,.52));
+  --glass-brd:rgba(255,255,255,.10);--glass-hi:rgba(255,255,255,.08);--glass-sh:0 20px 44px -20px rgba(0,0,0,.75);
+  --tip-bg:linear-gradient(135deg,rgba(47,90,85,.80),rgba(78,66,56,.58));
+  --tip-ic-bg:#9EC2B3;--tip-ic:#0F1F1C;
+  --act-bg:rgba(255,255,255,.07);--act-brd:rgba(255,255,255,.12);
+  --acc:#9EC2B3;--hero:#F3E9DB;--hello-em:#9EC2B3;--leaf-bg:#244641;
+  --trk:rgba(255,255,255,.10);--trk2:rgba(158,194,179,.38);
+  --prot:#8CCAD6;--carb:#E3C48D;--fat:#EBA690;
+  --protb:#8CCAD6;--carbb:#E3C48D;--fatb:#EBA690;--ringc:#9EC2B3;
+  --ok:#9EC2B3;
+  --seg-on:#9EC2B3;--seg-on-ink:#0F1F1C;
+  --tab-bg:rgba(22,40,37,.62);--tab-on:rgba(255,255,255,.10);--tab-ink:#B4C9C0;--tab-on-ink:#F4EFE7;
+  --fab-bg:linear-gradient(155deg,#D6ECE2,#9EC2B3 70%);--fab-ink:#0F1F1C;--fab-sh:rgba(0,0,0,.6);
+  --hi:#F4EFE7;--edge1:rgba(10,19,18,.8);--edge2:rgba(10,19,18,.99);--chk-bg:rgba(158,194,179,.18);--chk:#9EC2B3;--dot-ring:rgba(16,30,28,.95);
+  --m1:#E8B36E;--m1t:#E8B36E;--m2:#A9C98A;--m2t:#A9C98A;--m3:#E39A7C;--m3t:#E39A7C;
+  --m4:#DB8DA6;--m4t:#DB8DA6;--m5:#9EC2B3;--m5t:#9EC2B3;--m6:#A6B2DD;--m6t:#A6B2DD;
+}
+
+/* ---------- Lámina ---------- */
+.board{position:relative;width:1500px;height:2450px;overflow:hidden;padding:84px 101px 0;
+  background:radial-gradient(60% 28% at 0% 0%,rgba(158,194,179,.55),rgba(158,194,179,0) 70%),
+             radial-gradient(55% 28% at 100% 100%,rgba(232,221,207,.95),rgba(232,221,207,0) 70%),
+             linear-gradient(180deg,#E5E7E0 0%,#ECE7DF 100%)}
+.board::before{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.09;mix-blend-mode:multiply;pointer-events:none;z-index:0}
+.board>*{position:relative;z-index:1}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;height:206px}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#2F5A55;letter-spacing:.02em}
+.eyebrow svg{color:#4D7A73;--bg:#E5E7E0}
+h1{font-size:78px;line-height:1;font-weight:470;letter-spacing:-.03em;color:#1B302C;margin:16px 0 18px}
+h1 span{color:#4D7A73;font-weight:360}
+.lead{font-size:19px;line-height:1.45;color:#3E5752;max-width:610px}
+.hd-r{display:flex;flex-direction:column;align-items:flex-end;gap:18px}
+.sw{display:flex}
+.sw span{width:80px;height:132px;border-radius:40px;margin-left:-20px;display:flex;align-items:flex-end;justify-content:center;padding:0 20px 15px 0;font-size:11px;font-weight:650;letter-spacing:.01em;box-shadow:-8px 0 16px -8px rgba(30,50,46,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+.sw span:first-child{margin-left:0}
+.sw span:last-child{padding-right:0}
+.mat{display:flex;gap:8px;list-style:none}
+.mat li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:550;color:#2F4A45;padding:7px 14px 7px 7px;border-radius:999px;background:rgba(250,246,240,.62);border:1px solid rgba(255,255,255,.85)}
+.mat i{width:22px;height:22px;border-radius:50%}
+.m-frost{background:linear-gradient(135deg,#E8DDCF,#9EC2B3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9)}
+.m-clear{background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(255,255,255,.15) 58%),linear-gradient(135deg,#6F9B90,#2F5A55)}
+.m-blur{background:linear-gradient(135deg,#E8DDCF,#6F9B90);filter:blur(1.4px)}
+.row{margin-top:52px}
+.row+.row{margin-top:46px}
+.row-l{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:#2F4A45;margin-bottom:22px}
+.row-l i{width:14px;height:14px;border-radius:50%}
+.row.claro .row-l i{background:linear-gradient(180deg,#4D7A73,#E8DDCF)}
+.row.noche .row-l i{background:linear-gradient(180deg,#4D7A73,#0B1514)}
+.phones{display:flex;gap:43px}
+.phone{width:404px}
+.dev{padding:7px;border-radius:61px;background:linear-gradient(145deg,#33403D,#0B1110 38%,#1E2826);box-shadow:0 0 0 1px rgba(0,0,0,.28),0 50px 80px -40px rgba(18,38,34,.55),0 24px 40px -30px rgba(18,38,34,.35)}
+figcaption{margin-top:20px;padding:0 10px}
+figcaption b{display:block;font-size:20px;font-weight:600;color:#1B302C}
+figcaption span{display:block;font-size:15px;line-height:1.4;color:#4A625D;margin-top:4px}
+.row.noche figcaption span{display:none}
+.foot{position:absolute;left:101px;right:101px;bottom:46px;display:flex;justify-content:space-between;font-size:14px;color:#566C67}
+
+/* ---------- Pantalla ---------- */
+.screen{position:relative;width:390px;height:844px;border-radius:54px;overflow:hidden;isolation:isolate;color:var(--ink);background:var(--base)}
+.amb{position:absolute;inset:0;z-index:-1;background:var(--amb)}
+.amb::before{content:"";position:absolute;inset:0;background:var(--blobs)}
+.amb::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:var(--grain);mix-blend-mode:soft-light}
+.island{position:absolute;top:11px;left:50%;width:122px;height:35px;margin-left:-61px;border-radius:20px;background:#000;z-index:20}
+.sb{position:absolute;top:0;left:0;right:0;height:50px;padding:14px 28px 0 44px;display:flex;justify-content:space-between;align-items:center;color:#FAF6F0;font-size:16px;font-weight:600;z-index:19}
+.sb-r{display:flex;gap:6px;align-items:center}
+.sb svg{fill:currentColor}
+.ct{position:relative;padding:56px 18px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;font-size:14px;font-weight:550;white-space:nowrap;position:relative}
+.pill b{font-weight:700}
+.clear{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);color:#FAF6F0;backdrop-filter:blur(6px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.06),0 6px 16px -8px rgba(0,0,0,.25)}
+.now{background:#9EC2B3;color:#10241F;font-weight:650;border:0}
+.plan{background:rgba(10,20,18,.40);border:1.5px dashed rgba(250,246,240,.85);color:#FAF6F0;backdrop-filter:blur(6px)}
+.done{background:rgba(170,206,191,.96);color:#10241F;font-weight:650}
+.card{position:relative;border-radius:30px;margin-top:14px}
+.glass{background:var(--glass-bg);border:1px solid var(--glass-brd);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-sh);backdrop-filter:blur(26px) saturate(160%)}
+.glass::after,.tab::after{content:"";position:absolute;inset:0;border-radius:inherit;background-image:var(--noise);opacity:var(--ggrain);mix-blend-mode:soft-light;pointer-events:none}
+.on-dk{color:#FAF6F0}
+
+/* Inicio */
+.top{display:flex;justify-content:space-between;align-items:center;height:44px}
+.brand{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:600;color:#FAF6F0;letter-spacing:-.01em}
+.brand svg{color:#9EC2B3;--bg:var(--leaf-bg)}
+.tchips{display:flex;gap:8px}
+.dline{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px;color:rgba(250,246,240,.88)}
+.dline span{display:flex;align-items:center;gap:7px}
+.hello{margin-top:10px;font-size:28px;line-height:1.2;font-weight:430;color:#FAF6F0;letter-spacing:-.01em}
+.hello em{font-style:normal;color:var(--hello-em)}
+.hero{text-align:center;margin-top:14px}
+.num{display:inline-flex;align-items:baseline;font-size:78px;line-height:.95;font-weight:440;letter-spacing:-.035em;color:var(--hero)}
+.num small{font-size:20px;font-weight:500;letter-spacing:0;margin-left:7px;color:var(--hello-em)}
+.hero .sub{margin-top:8px;font-size:15px;color:rgba(250,246,240,.88)}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);padding:16px 10px;margin-top:18px}
+.rg{padding:0 8px}
+.rg+.rg{border-left:1px solid var(--line)}
+.rg-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.rg-top b{font-size:23px;font-weight:620;letter-spacing:-.02em}
+.rg p{margin-top:8px;font-size:15px;font-weight:550}
+.rg span{font-size:13px;color:var(--ink3)}
+svg.ring{width:30px;height:30px;transform:rotate(-90deg)}
+svg.ring circle{fill:none;stroke-width:4.5;stroke-linecap:round}
+.t{stroke:var(--trk)}
+.glass.tip{background:var(--tip-bg);padding:16px 16px 14px}
+.tip-h{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600}
+.tip-ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--tip-ic-bg);color:var(--tip-ic)}
+.tip p{margin-top:9px;font-size:15px;line-height:1.42;color:var(--ink2)}
+.tip p b{color:var(--ink);font-weight:620}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.act{height:62px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:560;color:var(--ink);background:var(--act-bg);border:1px solid var(--act-brd);box-shadow:inset 0 1px 0 var(--glass-hi)}
+.act svg{color:var(--acc)}
+.photo{height:var(--ph,224px);overflow:hidden;box-shadow:0 20px 40px -24px rgba(10,25,22,.6)}
+.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,18,16,.45) 0%,rgba(8,18,16,0) 32%,rgba(8,18,16,0) 55%,rgba(8,18,16,.30) 100%)}
+.ph-top{position:absolute;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;z-index:2}
+.ph-panel{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;padding:12px 64px 13px 15px;border-radius:22px;color:#FAF6F0;background:linear-gradient(180deg,rgba(20,34,31,.20),rgba(20,34,31,.46));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.26);backdrop-filter:blur(18px) saturate(150%)}
+.ph-panel h3{font-size:19px;line-height:1.2;font-weight:600;letter-spacing:-.005em}
+.ph-panel p{font-size:13.5px;margin-top:4px;color:rgba(250,246,240,.9)}
+.kick{font-size:12.5px;font-weight:600;color:rgba(250,246,240,.86);margin-bottom:3px}
+.go{position:absolute;right:12px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+
+/* Navegación flotante */
+.tab{position:absolute;left:16px;bottom:24px;width:282px;height:68px;border-radius:34px;padding:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;z-index:15;background:var(--tab-bg);border:1px solid var(--glass-brd);box-shadow:inset 0 1px 0 var(--glass-hi),0 14px 34px -14px rgba(10,28,25,.5);backdrop-filter:blur(22px) saturate(170%)}
+.tab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:28px;font-size:12px;font-weight:600;color:var(--tab-ink);text-decoration:none;position:relative;z-index:1}
+.tab a.on{background:var(--tab-on);color:var(--tab-on-ink)}
+.noche .tab a.on svg{color:#9EC2B3}
+.tab a svg{width:22px;height:22px}
+.fab{position:absolute;right:16px;bottom:24px;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;z-index:15;background:var(--fab-bg);color:var(--fab-ink);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 16px 30px -12px var(--fab-sh)}
+.fab svg{width:28px;height:28px;stroke-width:2.2}
+.hi{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--hi);z-index:16}
+
+/* Diario y Plan */
+.seg{display:grid;grid-template-columns:repeat(4,1fr);height:50px;padding:4px;border-radius:25px;margin-top:4px}
+.seg span{display:grid;place-items:center;border-radius:21px;font-size:15px;font-weight:550;color:rgba(250,246,240,.92)}
+.seg span.on,.days span.on{background:var(--seg-on);color:var(--seg-on-ink);font-weight:650;border-color:transparent;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+.trow{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;color:#FAF6F0}
+.big{font-size:42px;line-height:1;font-weight:470;letter-spacing:-.025em}
+.trow .r{font-size:14px;color:rgba(250,246,240,.88);text-align:right;line-height:1.35;padding-bottom:3px}
+.trow .r b{font-weight:650;color:#FAF6F0}
+.qchips{display:flex;gap:8px;margin-top:12px;margin-right:-18px;overflow:hidden}
+.qchips .pill{height:40px}
+.qc-s{gap:6px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.qc-s .pill{height:38px;padding:0 12px;font-size:13.5px;gap:5px}
+.edge{position:absolute;left:0;right:0;bottom:0;height:116px;z-index:14;pointer-events:none;background:linear-gradient(180deg,transparent 0%,var(--edge1) 55%,var(--edge2) 100%)}
+.sum{padding:14px 16px 13px}
+.sum-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.num-m{display:flex;align-items:baseline;font-size:46px;line-height:1;font-weight:470;letter-spacing:-.03em}
+.num-m small{font-size:16px;font-weight:500;margin-left:5px;color:var(--ink2);letter-spacing:0}
+.okl{white-space:nowrap;margin-top:6px;font-size:13px;font-weight:600;color:var(--ok)}
+.mut{white-space:nowrap;font-size:12px;color:var(--ink3);margin-top:2px}
+.ring-l{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.ring-l .rw{position:relative;width:70px;height:70px}
+.ring-l svg{width:70px;height:70px;transform:rotate(-90deg)}
+.ring-l circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring-l .rw b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:620}
+.ring-l>span{font-size:12px;color:var(--ink3);white-space:nowrap}
+.mac{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+.mac p{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);font-weight:550}
+.mac p b{font-weight:680}
+.bar{display:block;height:7px;border-radius:4px;background:var(--trk);margin:7px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px}
+.mac span{font-size:12.5px;color:var(--ink3)}
+.jr{padding:14px 16px 4px}
+.jr-h{display:flex;justify-content:space-between;align-items:center}
+.jr-h b{font-size:17px;font-weight:620}
+.jr-h span{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);font-weight:550}
+.tl{position:relative;height:34px;margin-top:8px}
+.tl-track,.tl-fill{position:absolute;left:0;top:6px;height:6px;border-radius:3px}
+.tl-track{right:0;background:var(--trk)}
+.tl-fill{width:86.5%;background:var(--trk2)}
+.tl-dot{position:absolute;top:1px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--dot-ring)}
+.tl-dot.p{background:var(--dot-ring);border:2px dashed var(--c)}
+.tl-dot.e{width:10px;height:10px;top:4px;margin-left:-5px;background:var(--trk2);box-shadow:none}
+.tl-lab{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-size:12px;color:var(--ink3)}
+.jl{list-style:none;margin-top:2px}
+.jl li{display:grid;grid-template-columns:50px 1fr auto 22px;align-items:center;gap:8px;height:44px;border-top:1px solid var(--line)}
+.jl .k{font-size:19px;font-weight:650;letter-spacing:-.01em}
+.jl .n{min-width:0}
+.jl .n p{font-size:15px;font-weight:560;line-height:1.2}
+.jl .n span{display:block;font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jl time{font-size:14px;color:var(--ink2)}
+.jl .st{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--chk-bg);color:var(--chk)}
+.jl .st svg{width:13px;height:13px;stroke-width:2.6}
+.jl li.pl .st{background:transparent;border:1.5px dashed var(--ink3)}
+.jl li.pl .k{opacity:.6}
+.jl .now{height:24px;padding:0 9px;font-size:12px}
+.wk{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#FAF6F0}
+.wk b{font-size:15px;font-weight:560}
+.rb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
+.days span{height:62px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#FAF6F0}
+.days i{font-style:normal;font-size:12px;opacity:.88}
+.days b{font-size:18px;font-weight:600}
+.meal{--ph:262px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn{height:46px;border-radius:23px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:600;position:relative;color:var(--ink)}
+.btn svg{color:var(--acc)}
+
+/* Captura individual (#solo-claro-0 …) */
+body.solo{background:transparent}
+body.solo .board{display:none}
+.solo-wrap .screen{border-radius:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w);stop-opacity:.34"/><stop offset="1" style="stop-color:var(--w);stop-opacity:0"/></linearGradient>
+    <linearGradient id="g-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fatc);stop-opacity:.30"/><stop offset="1" style="stop-color:var(--fatc);stop-opacity:0"/></linearGradient>
+    <linearGradient id="g-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--prot);stop-opacity:.30"/><stop offset="1" style="stop-color:var(--prot);stop-opacity:0"/></linearGradient>
+    <linearGradient id="g-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ring-a)"/><stop offset="1" style="stop-color:var(--ring-b)"/></linearGradient>
+  </defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-prog" viewBox="0 0 24 24"><path d="M5 20v-6M12 20V9M19 20V4"/></symbol>
+  <symbol id="i-nutri" viewBox="0 0 24 24"><path d="M12 8.2c-2-2-7.2-1.6-7.2 3.9 0 4.6 3 8.7 5 8.7.9 0 1.2-.5 2.2-.5s1.300.5 2.2.500c2 0 5-4.100 5-8.700 0-5.500-5.200-5.900-7.200-3.900z"/><path d="M12 8c0-2.400 1.2-4 3.2-4.600"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 8.2c-2-2-7.2-1.6-7.2 3.9 0 4.6 3 8.7 5 8.7.9 0 1.2-.5 2.2-.5s1.3.5 2.2.5c2 0 5-4.1 5-8.7 0-5.5-5.2-5.9-7.2-3.9z"/><path d="M12 8c0-2.4 1.2-4 3.2-4.6"/></symbol>
+  <symbol id="i-adown" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3.5 4.5h2.2l2 10.5h10.3l1.8-7.5H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8v8M12 8v8M16 8v8"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5L9 20H4v-5zM12.5 6.5l5 5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.2"/></symbol>
+  <symbol id="i-pan" viewBox="0 0 24 24"><circle cx="9.5" cy="13" r="6.5"/><path d="m15.5 10.5 6-3.5"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3M12 13v3.5M8.5 20h7M9.5 20l.5-3.5h4l.5 3.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.800"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.500 20c.8-3.600 3.8-5.600 7.5-5.600s6.700 2 7.500 5.600"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4.500 19.500c0-9 5.500-14.500 15.500-15 0 10-5.500 15.500-14.500 15z" fill="currentColor"/><path d="M5 19.500 13.500 11" style="stroke:var(--bg)"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.8 3.800 6 5.600 6 11a6 6 0 0 1-12 0c0-2.200.9-3.800 2.2-5.200.2 1.900 1.100 3 2.300 3.500C9.800 8.800 10.5 5.500 12 3z"/></symbol>
+  <symbol id="i-prot" viewBox="0 0 24 24"><path d="M3.500 18.500c.3-3 1.2-6.500 3.2-9.500L8 4.500l4.500.5.300 3-2.600.8.6 4c1-.8 2.2-1.100 3.400-1.100 3.500 0 6.300 2 6.300 4.300 0 2.500-3.500 4-8 4-3.500 0-6.500-.5-9-1.500z"/></symbol>
+  <symbol id="i-carb" viewBox="0 0 24 24"><path d="M12 21V8M12 8c-1.800-.8-2.600-2.600-2-5 1.800.8 2.600 2.600 2 5zm0 0c1.800-.8 2.600-2.600 2-5-1.800.8-2.600 2.600-2 5zM12 14c-2.700 0-4.500-1.500-5-4 2.700 0 4.500 1.5 5 4zm0 0c2.700 0 4.5-1.500 5-4-2.700 0-4.500 1.5-5 4zM12 19c-2.7 0-4.5-1.500-5-4 2.700 0 4.500 1.5 5 4zm0 0c2.700 0 4.500-1.500 5-4-2.700 0-4.500 1.500-5 4z"/></symbol>
+  <symbol id="i-fat" viewBox="0 0 24 24"><path d="M12 3.500c3 3.600 6 7.100 6 10.500a6 6 0 0 1-12 0c0-3.400 3-6.900 6-10.500z"/><path d="M9.200 14.500a2.900 2.900 0 0 0 2.600 2.700"/></symbol>
+  <symbol id="i-glass" viewBox="0 0 24 24"><path d="M6 4h12l-1.600 15a1.500 1.500 0 0 1-1.500 1.300H9.100a1.500 1.500 0 0 1-1.500-1.300z"/><path d="M6.800 10.500h10.400"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 10.500a5.500 5.500 0 0 1 8 0M12 12.500l1.800-3"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.800"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.500h1.500a2.500 2.500 0 0 1 0 5H16M8.500 3.500c-.6.8.6 1.700 0 2.500M12 3.500c-.6.8.6 1.700 0 2.500"/></symbol>
+  <symbol id="i-fork" viewBox="0 0 24 24"><path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6M17 21V3c-2.200 1.200-3 4-3 7 0 1.700.9 3 3 3"/></symbol>
+  <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.800"/><circle cx="12" cy="12" r="4.500"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.500 18h5M10.500 21h3M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.2 1 2v.1h5v-.1c0-.8.4-1.500 1-2A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-hist" viewBox="0 0 24 24"><path d="M4.500 12a7.500 7.500 0 1 0 2.2-5.300L4.500 9M4.500 4.500V9H9M12 8v4.500l3 1.700"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7"/></symbol>
+  <symbol id="i-idea" viewBox="0 0 24 24"><path d="m11 4 1.8 5.200L18 11l-5.200 1.800L11 18l-1.800-5.200L4 11l5.200-1.800zM18.500 16v5M16 18.500h5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.500-5.800 6.500-11a6.500 6.500 0 1 0-13 0c0 5.200 6.500 11 6.500 11z"/><circle cx="12" cy="10" r="2.300"/></symbol>
+  <symbol id="i-dn" viewBox="0 0 12 12"><path d="M2 3.500h8L6 9z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-up" viewBox="0 0 12 12"><path d="M2 8.500h8L6 3z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-sig" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></symbol>
+  <symbol id="s-wifi" viewBox="0 0 16 12"><path d="M8 11.6 5.7 9.3a3.3 3.3 0 0 1 4.6 0z"/><path d="M3.5 7.1a6.4 6.4 0 0 1 9 0L11.1 8.5a4.4 4.4 0 0 0-6.2 0z"/><path d="M1.2 4.8a9.6 9.6 0 0 1 13.6 0l-1.4 1.4a7.6 7.6 0 0 0-10.8 0z"/></symbol>
+  <symbol id="s-bat" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="17" height="8.6" rx="2.1"/><path d="M25 4.4v4.2c.9-.3 1.4-1.1 1.4-2.1s-.5-1.8-1.4-2.1z" opacity=".45"/></symbol>
+</svg>
+
+<template id="tpl">
+  <!-- ======================= INICIO ======================= -->
+  <figure class="phone">
+    <div class="dev"><div class="screen">
+      <div class="amb"></div><div class="island"></div>
+      <div class="sb"><span>20:45</span><span class="sb-r"><svg width="18" height="12"><use href="#s-sig"/></svg><svg width="16" height="12"><use href="#s-wifi"/></svg><svg width="27" height="13"><use href="#s-bat"/></svg></span></div>
+      <div class="ct">
+        <div class="top">
+          <div class="brand"><svg class="i lg"><use href="#i-leaf"/></svg>Andoni</div>
+          <div class="tchips"><span class="pill clear"><svg class="i sm"><use href="#i-trophy"/></svg>Nivel <b>5</b></span><span class="pill clear">Nota <b>55</b></span></div>
+        </div>
+        <div class="dline"><span><svg class="i sm"><use href="#i-cal"/></svg>Jueves, 10 de diciembre</span><span>Día sin entreno<svg class="i sm"><use href="#i-down"/></svg></span></div>
+        <h2 class="hello">Buenas tardes, <em>Alex</em></h2>
+        <div class="hero">
+          <div class="num">1.615<small>kcal</small></div>
+          <p class="sub">75 % del máximo · 435 kcal hasta el mínimo</p>
+        </div>
+        <section class="card glass rings">
+          <div class="rg"><div class="rg-top"><b style="color:var(--prot)">78 %</b><svg class="ring" viewBox="0 0 36 36"><circle class="t" cx="18" cy="18" r="14"/><circle cx="18" cy="18" r="14" pathLength="100" stroke-dasharray="78 100" style="stroke:var(--protb)"/></svg></div><p>Proteína</p><span>128 / 165 g</span></div>
+          <div class="rg"><div class="rg-top"><b style="color:var(--carb)">85 %</b><svg class="ring" viewBox="0 0 36 36"><circle class="t" cx="18" cy="18" r="14"/><circle cx="18" cy="18" r="14" pathLength="100" stroke-dasharray="85 100" style="stroke:var(--carbb)"/></svg></div><p>Hidratos</p><span>≈195 / 230 g</span></div>
+          <div class="rg"><div class="rg-top"><b style="color:var(--fat)">54 %</b><svg class="ring" viewBox="0 0 36 36"><circle class="t" cx="18" cy="18" r="14"/><circle cx="18" cy="18" r="14" pathLength="100" stroke-dasharray="54 100" style="stroke:var(--fatb)"/></svg></div><p>Grasas</p><span>≈38 / 70 g</span></div>
+        </section>
+        <section class="card glass tip">
+          <div class="tip-h"><span class="tip-ic"><svg class="i sm"><use href="#i-bulb"/></svg></span>Consejo de hoy</div>
+          <p>Faltan <b>~32 g de proteína</b> para tu objetivo (160 g). La cena planificada aporta 45 g.</p>
+          <div class="acts">
+            <span class="act"><svg class="i"><use href="#i-plate"/></svg>Monta tu plato</span>
+            <span class="act"><svg class="i"><use href="#i-idea"/></svg>Ver ideas</span>
+            <span class="act"><svg class="i"><use href="#i-pin"/></svg>Fuera</span>
+          </div>
+        </section>
+        <section class="card photo">
+          <img src="../andoni-performance-cristal/img/rec-148.webp" alt="">
+          <div class="ph-top"><span class="pill clear"><svg class="i sm"><use href="#i-target"/></svg>Cena · 21:00</span><span class="pill now">Ahora</span><span class="pill plan"><svg class="i sm"><use href="#i-cal"/></svg>Planificada · sin registrar</span></div>
+          <div class="ph-panel"><h3>Calamares o sepia a la plancha</h3><p>457 kcal · 45 g de proteína · 12 min</p><span class="go clear"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        </section>
+      </div>
+      <div class="edge"></div><nav class="tab"><a class="on"><svg class="i"><use href="#i-home"/></svg>Inicio</a><a><svg class="i"><use href="#i-prog"/></svg>Progreso</a><a><svg class="i"><use href="#i-nutri"/></svg>Nutrición</a><a><svg class="i"><use href="#i-user"/></svg>Perfil</a></nav>
+      <span class="fab" aria-label="Registrar"><svg class="i"><use href="#i-plus"/></svg></span>
+      <div class="hi"></div>
+    </div></div>
+    <figcaption><b>Inicio</b><span>La cifra del día manda; macros en anillos y un consejo con acciones directas.</span></figcaption>
+  </figure>
+
+  <!-- ======================= DIARIO ======================= -->
+  <figure class="phone">
+    <div class="dev"><div class="screen">
+      <div class="amb"></div><div class="island"></div>
+      <div class="sb"><span>20:45</span><span class="sb-r"><svg width="18" height="12"><use href="#s-sig"/></svg><svg width="16" height="12"><use href="#s-wifi"/></svg><svg width="27" height="13"><use href="#s-bat"/></svg></span></div>
+      <div class="ct">
+        <div class="seg clear"><span class="on">Diario</span><span>Plan</span><span>Recetas</span><span>Rango</span></div>
+        <div class="trow"><h2 class="big">Hoy</h2><span class="r">Jueves, 10 de diciembre</span></div>
+        <div class="qchips qc-s"><span class="pill clear"><svg class="i sm"><use href="#i-bulb"/></svg>Consejos</span><span class="pill clear"><svg class="i sm"><use href="#i-hist"/></svg>Historial</span><span class="pill clear"><svg class="i sm"><use href="#i-fork"/></svg>Comidas</span><span class="pill clear"><svg class="i sm"><use href="#i-target"/></svg>Seguimientos</span></div>
+        <section class="card glass sum">
+          <div class="sum-top">
+            <div><div class="num-m">1.615<small>kcal</small></div><p class="okl">Quedan 435 kcal hasta el mínimo</p><p class="mut">Objetivo 2.100 · rango 2.050–2.150</p></div>
+            <div class="ring-l"><div class="rw"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="75 100" style="stroke:var(--ringc)"/></svg><b>75 %</b></div><span>del máximo</span></div>
+          </div>
+          <div class="mac">
+            <div><p>Proteína <b style="color:var(--prot)">78 %</b></p><i class="bar"><i style="width:78%;background:var(--protb)"></i></i><span>128 / 165 g</span></div>
+            <div><p>Hidratos <b style="color:var(--carb)">85 %</b></p><i class="bar"><i style="width:85%;background:var(--carbb)"></i></i><span>≈195 / 230 g</span></div>
+            <div><p>Grasas <b style="color:var(--fat)">54 %</b></p><i class="bar"><i style="width:54%;background:var(--fatb)"></i></i><span>≈38 / 70 g</span></div>
+          </div>
+        </section>
+        <section class="card glass jr">
+          <div class="jr-h"><b>Comidas de hoy</b><span>Desplegar todas<svg class="i sm"><use href="#i-down"/></svg></span></div>
+          <div class="tl">
+            <div class="tl-track"></div><div class="tl-fill"></div>
+            <i class="tl-dot" style="left:35.4%;--c:var(--m1)"></i>
+            <i class="tl-dot" style="left:45.8%;--c:var(--m2)"></i>
+            <i class="tl-dot" style="left:57.3%;--c:var(--m3)"></i>
+            <i class="tl-dot" style="left:72.9%;--c:var(--m4)"></i>
+            <i class="tl-dot p" style="left:87.5%;--c:var(--m5)"></i>
+            <i class="tl-dot e" style="left:93.75%"></i>
+            <div class="tl-lab"><span>00:00</span><span>12:00</span><span>23:59</span></div>
+          </div>
+          <ul class="jl">
+            <li><b class="k" style="color:var(--m1t)">444</b><div class="n"><p>Desayuno</p><span>Copos de avena, leche semidesnatada, yogur</span></div><time>08:30</time><span class="st"><svg class="i"><use href="#i-check"/></svg></span></li>
+            <li><b class="k" style="color:var(--m2t)">138</b><div class="n"><p>Media mañana</p><span>Manzana, claras de huevo</span></div><time>11:00</time><span class="st"><svg class="i"><use href="#i-check"/></svg></span></li>
+            <li><b class="k" style="color:var(--m3t)">893</b><div class="n"><p>Comida</p><span>Solomillo de cerdo con patata y judías verdes</span></div><time>13:45</time><span class="st"><svg class="i"><use href="#i-check"/></svg></span></li>
+            <li><b class="k" style="color:var(--m4t)">140</b><div class="n"><p>Merienda</p><span>Yogur natural proteínas, manzana</span></div><time>17:30</time><span class="st"><svg class="i"><use href="#i-check"/></svg></span></li>
+            <li class="pl"><b class="k" style="color:var(--m5t)">457</b><div class="n"><p>Cena</p><span>Planificada · Calamares o sepia a la plancha</span></div><span class="pill now">Ahora</span><span class="st"></span></li>
+            <li><b class="k" style="color:var(--ink3)">—</b><div class="n"><p>Antes de dormir</p><span>Sin registrar</span></div><time>22:30</time><span class="st"><svg class="i"><use href="#i-plus"/></svg></span></li>
+          </ul>
+        </section>
+      </div>
+      <div class="edge"></div><nav class="tab"><a><svg class="i"><use href="#i-home"/></svg>Inicio</a><a><svg class="i"><use href="#i-prog"/></svg>Progreso</a><a class="on"><svg class="i"><use href="#i-nutri"/></svg>Nutrición</a><a><svg class="i"><use href="#i-user"/></svg>Perfil</a></nav>
+      <span class="fab" aria-label="Registrar"><svg class="i"><use href="#i-plus"/></svg></span>
+      <div class="hi"></div>
+    </div></div>
+    <figcaption><b>Diario</b><span>El día como línea de tiempo: cada comida con su color, su hora y su estado.</span></figcaption>
+  </figure>
+
+  <!-- ======================= PLAN ======================= -->
+  <figure class="phone">
+    <div class="dev"><div class="screen">
+      <div class="amb"></div><div class="island"></div>
+      <div class="sb"><span>20:45</span><span class="sb-r"><svg width="18" height="12"><use href="#s-sig"/></svg><svg width="16" height="12"><use href="#s-wifi"/></svg><svg width="27" height="13"><use href="#s-bat"/></svg></span></div>
+      <div class="ct">
+        <div class="seg clear"><span>Diario</span><span class="on">Plan</span><span>Recetas</span><span>Rango</span></div>
+        <div class="wk"><span class="rb clear"><svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"/></svg></span><b>Semana 7–13 dic</b><span class="rb clear"><svg class="i"><use href="#i-chev"/></svg></span></div>
+        <div class="days">
+          <span class="clear"><i>lun</i><b>7</b></span><span class="clear"><i>mar</i><b>8</b></span><span class="clear"><i>mié</i><b>9</b></span><span class="on"><i>jue</i><b>10</b></span><span class="clear"><i>vie</i><b>11</b></span><span class="clear"><i>sáb</i><b>12</b></span><span class="clear"><i>dom</i><b>13</b></span>
+        </div>
+        <div class="trow"><h2 class="big">Jueves 10</h2><span class="r">Plan: <b>1.929 kcal</b><br>149 g de proteína</span></div>
+        <div class="qchips"><span class="pill clear"><svg class="i sm"><use href="#i-down"/></svg>Día sin entreno</span><span class="pill clear"><svg class="i sm"><use href="#i-cart"/></svg>Compras</span></div>
+        <section class="card photo meal">
+          <img src="../andoni-performance-cristal/img/rec-182.webp" alt="">
+          <div class="ph-top"><span class="pill clear"><svg class="i sm"><use href="#i-sun"/></svg>Desayuno</span><span class="pill plan"><svg class="i sm"><use href="#i-cal"/></svg>Planificada · sin registrar</span></div>
+          <div class="ph-panel"><p class="kick">15 min · ×4 esta semana</p><h3>Boniato con pechuga de pollo y tomate</h3><p>579 kcal · 42 g de proteína</p><span class="go clear"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        </section>
+        <div class="acts2"><span class="btn glass"><svg class="i"><use href="#i-swap"/></svg>Cambiar</span><span class="btn glass"><svg class="i"><use href="#i-plus"/></svg>Añadir</span></div>
+        <section class="card photo meal">
+          <img src="../andoni-performance-cristal/img/rec-191.webp" alt="">
+          <div class="ph-top"><span class="pill clear"><svg class="i sm"><use href="#i-fork"/></svg>Comida</span><span class="pill done"><svg class="i sm"><use href="#i-check"/></svg>Registrada</span></div>
+          <div class="ph-panel"><p class="kick">Elegido por ti · 20 min</p><h3>Solomillo de cerdo con patata y judías verdes</h3><p>893 kcal · 63 g de proteína</p><span class="go clear"><svg class="i"><use href="#i-arrow"/></svg></span></div>
+        </section>
+      </div>
+      <div class="edge"></div><nav class="tab"><a><svg class="i"><use href="#i-home"/></svg>Inicio</a><a><svg class="i"><use href="#i-prog"/></svg>Progreso</a><a class="on"><svg class="i"><use href="#i-nutri"/></svg>Nutrición</a><a><svg class="i"><use href="#i-user"/></svg>Perfil</a></nav>
+      <span class="fab" aria-label="Registrar"><svg class="i"><use href="#i-plus"/></svg></span>
+      <div class="hi"></div>
+    </div></div>
+    <figcaption><b>Plan</b><span>Semana en cápsulas y platos a sangre con panel esmerilado sobre la foto.</span></figcaption>
+  </figure>
+</template>
+
+<main class="board">
+  <header class="hd">
+    <div>
+      <p class="eyebrow"><svg class="i"><use href="#i-leaf"/></svg>Andoni Performance · concepto visual</p>
+      <h1>Holst <span>esmerilado</span></h1>
+      <p class="lead">Propuesta visual para Inicio, Diario y Plan: paleta Holst, superficies de cristal esmerilado sobre luz ambiental y navegación flotante.</p>
+    </div>
+    <div class="hd-r">
+      <div class="sw">
+        <span style="background:#2F5A55;color:#FAF6F0">#2F5A55</span><span style="background:#4D7A73;color:#FAF6F0">#4D7A73</span><span style="background:#6F9B90;color:#14302B">#6F9B90</span><span style="background:#9EC2B3;color:#14302B">#9EC2B3</span><span style="background:#CFD8C4;color:#2C4540">#CFD8C4</span><span style="background:#E8DDCF;color:#4A5A55">#E8DDCF</span><span style="background:#FAF6F0;color:#5A6A65">#FAF6F0</span>
+      </div>
+      <ul class="mat"><li><i class="m-frost"></i>Esmerilado · tarjetas</li><li><i class="m-clear"></i>Transparente · sobre fotos</li><li><i class="m-blur"></i>Desenfoque · barra</li></ul>
+    </div>
+  </header>
+  <section class="row claro"><p class="row-l"><i></i>Modo claro</p><div class="phones"></div></section>
+  <section class="row noche"><p class="row-l"><i></i>Modo noche</p><div class="phones"></div></section>
+  <footer class="foot"><span>Boceto no funcional · datos ficticios («Alex») · Google Sans Flex · no modifica la app</span><span>Diciembre 2026</span></footer>
+</main>
+
+<script>
+const tpl=document.getElementById('tpl');
+document.querySelectorAll('.phones').forEach(p=>p.append(tpl.content.cloneNode(true)));
+const m=location.hash.match(/^#solo-(claro|noche)-([0-2])$/);
+if(m){const sc=document.querySelectorAll('.row.'+m[1]+' .screen')[+m[2]];const w=document.createElement('div');w.className='solo-wrap '+m[1];w.append(sc);document.body.append(w);document.body.classList.add('solo');}
+</script>
+</body>
+</html>
